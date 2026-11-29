@@ -13,6 +13,7 @@
 
 // 开关，默认都是开的
 extern NSString *const kXHSNativeSearchTab;     // 右侧的搜索
+extern NSString *const kXHSNativePublishTab;    // 右侧的发布（交换搜索与发布后那一格，fork 追加）
 extern NSString *const kXHSNativeSwapPublish;   // 交换搜索与发布：发布去底栏右侧，搜索回到首页顶栏，默认关
 extern NSString *const kXHSNativeTabTitles;     // 底栏图标下显示文字，默认关
 extern NSString *const kXHSNativeHideChannelLine; // 隐藏首页频道下面的红线，默认关

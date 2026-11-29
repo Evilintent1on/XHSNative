@@ -729,7 +729,7 @@ static char kLegacyTabStateKey;
         CGFloat safeBottom = bar.safeAreaInsets.bottom;
         CGFloat height = MIN(56, MAX(0, barHeight - 2));
         CGFloat y = MAX(2, safeBottom > 0 ? barHeight - MAX(0, safeBottom - 8) - height : barHeight - height);
-        BOOL showSearch = [XHSNativeConfig.shared boolForKey:kXHSNativeSearchTab] || swapped;
+        BOOL showSearch = swapped ? [XHSNativeConfig.shared boolForKey:kXHSNativePublishTab] : [XHSNativeConfig.shared boolForKey:kXHSNativeSearchTab];
         CGFloat sideInset = 18;
         CGFloat searchGap = 10;
         CGFloat searchSize = height;

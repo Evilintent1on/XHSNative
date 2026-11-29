@@ -9,6 +9,7 @@
 #import <objc/runtime.h>
 
 NSString *const kXHSNativeSearchTab = @"XHSNative.searchTab";
+NSString *const kXHSNativePublishTab = @"XHSNative.publishTab";
 NSString *const kXHSNativeSwapPublish = @"XHSNative.swapPublish";
 NSString *const kXHSNativeTabTitles = @"XHSNative.tabTitles";
 NSString *const kXHSNativeHideChannelLine = @"XHSNative.hideChannelLine";

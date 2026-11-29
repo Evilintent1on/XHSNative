@@ -423,7 +423,7 @@ static NSArray<NSArray *> *glassBars(void) {
         [tabs addObject:tab];
     }
     BOOL swapped = config.isPublishSwapped;
-    if ([config boolForKey:kXHSNativeSearchTab] || swapped) {
+    if (swapped ? [config boolForKey:kXHSNativePublishTab] : [config boolForKey:kXHSNativeSearchTab]) {
         // 系统的搜索标签会自己单独排在右边。它不切页面，点了直接开小红书的搜索，见 shouldSelectTab。
         // 交换搜索与发布时，这一格换成发布
         if (!config.searchPage) config.searchPage = [UIViewController new];
@@ -1147,6 +1147,7 @@ static void darken(UIView *glass) {
     for (NSString *name in @[@"me", @"shopping", @"message"])
         [rows addObject:switchRow(tabTitles()[name], ![config isTabHidden:name], [@"tab." stringByAppendingString:name])];
     [rows addObject:switchRow(@"搜索", [config boolForKey:kXHSNativeSearchTab], [@"pref." stringByAppendingString:kXHSNativeSearchTab])];
+    [rows addObject:switchRow(@"发布", [config boolForKey:kXHSNativePublishTab], [@"pref." stringByAppendingString:kXHSNativePublishTab])];
     NSMutableArray<NSString *> *order = [NSMutableArray array];
     for (NSString *name in config.tabOrder) [order addObject:tabTitles()[name]];
     [rows addObject:row(@"arrow", with(rowTitle(@"标签顺序"), @"setTrailing", [order componentsJoinedByString:@" "]), @"order")];
